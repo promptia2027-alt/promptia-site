@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prompt.IA · Soluções em inteligência artificial para empresas</title>
+<meta name="description" content="Soluções em inteligência artificial para empresas. Chame a Prompt.IA no WhatsApp e marque uma consulta para a sua empresa.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://promptia.ia.br/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prompt.IA">
+<meta property="og:title" content="Prompt.IA · Soluções em inteligência artificial para empresas">
+<meta property="og:description" content="Chame a Prompt.IA no WhatsApp e marque uma consulta para a sua empresa.">
+<meta property="og:url" content="https://promptia.ia.br/">
+<meta property="og:image" content="https://promptia.ia.br/logo.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#F4F3EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='14' width='72' height='72' rx='16' fill='%23112A40'/%3E%3Cpath fill='%23F78409' fill-rule='evenodd' d='M44 24H56L78 78H65L60 66H40L35 78H22ZM44 56H56L50 39Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&display=swap">
+<style>
+/* ==========================================================
+   Prompt.IA · página inicial (protótipo v3: chip 3D + acabamento premium)
+   Tokens: só as 3 cores do logo + tons derivados delas.
+   ========================================================== */
+:root{
+  --creme:#F4F3EA;
+  --creme-2:#ECEADC;          /* creme um tom abaixo, para cartões e trocas de dobra */
+  --creme-3:#E3E0CD;
+  --marinho:#112A40;
+  --marinho-2:#1B3A55;        /* marinho mais claro (lados do chip, bordas) */
+  --marinho-3:#0B1D2D;        /* marinho mais fundo (sombra do chip) */
+  --laranja:#F78409;
+  --laranja-texto:#A65200;    /* laranja escurecido: só para texto pequeno sobre creme (contraste AA) */
+  --tinta-2:#3E5163;          /* texto secundário: marinho suavizado */
+  --linha:rgba(17,42,64,.14);
+  --fonte:"Plus Jakarta Sans","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;
+  --mono:"Cascadia Code","Cascadia Mono",ui-monospace,Consolas,"SF Mono",Menlo,monospace;
+  --raio:22px;
+  --col:min(1080px, 100% - 40px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--marinho);font-family:var(--fonte);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+h3{font-weight:700;letter-spacing:-.02em}
+::selection{background:var(--laranja);color:var(--marinho)}
+/* textura de grão bem leve, dá acabamento de papel premium */
+body::before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* títulos com leve degradê do marinho */
+.cabeca h2{background:linear-gradient(180deg,var(--marinho) 30%,#24496B);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0;text-wrap:pretty}
+.wrap{width:var(--col);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:10px}
+.pular{position:absolute;left:12px;top:-60px;z-index:50;background:var(--marinho);color:var(--creme);padding:10px 14px;border-radius:10px;text-decoration:none}
+.pular:focus{top:12px}
+
+/* ---------- Etiqueta de seção (no estilo de nó de circuito) ---------- */
+.etiqueta{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--laranja-texto);font-weight:700;padding:7px 14px 7px 12px;border-radius:999px;background:rgba(247,132,9,.08);border:1px solid rgba(247,132,9,.22)}
+.etiqueta::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 4px rgba(247,132,9,.18)}
+.etiqueta::after{content:none}
+
+/* ---------- Cabeçalho (não fixo) ---------- */
+.topo-barra{position:sticky;top:10px;z-index:20;padding-inline:10px}
+.topo-barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 8px;border-radius:999px;border:1px solid transparent;transition:background-color .4s var(--ease),box-shadow .4s var(--ease),border-color .4s,padding .4s var(--ease),width .4s var(--ease)}
+.topo-barra.rolou .wrap{width:min(1080px,100%);padding:8px 8px 8px 18px;background:rgba(244,243,234,.74);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-color:rgba(17,42,64,.10);box-shadow:0 14px 40px -22px rgba(17,42,64,.45)}
+.topo-acoes{display:flex;align-items:center;gap:18px}
+.btn-mini{min-height:44px;padding:8px 18px;font-size:15px}
+.btn-mini svg{width:18px;height:18px}
+/* barra de progresso da leitura */
+.progresso{position:fixed;left:0;top:0;height:3px;width:100%;z-index:30;transform-origin:left;transform:scaleX(var(--rolagem,0));background:linear-gradient(90deg,var(--laranja),#FFB466);box-shadow:0 0 10px rgba(247,132,9,.7);pointer-events:none}
+.marca{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:750;font-size:22px;letter-spacing:-.02em}
+.marca svg{width:40px;height:40px}
+.marca:hover .pino-ponta{fill:var(--laranja)}
+.pino-ponta{transition:fill .3s}
+.topo-link{font-size:15px;font-weight:600;text-decoration:none;padding:10px 4px;border-bottom:2px solid transparent;transition:border-color .25s}
+.topo-link:hover{border-color:var(--laranja)}
+
+
+/* ---------- Duas portas ---------- */
+.portas{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1080px;margin-inline:auto}
+@media (max-width:820px){.portas{grid-template-columns:1fr}}
+.porta{--px:50%;--py:50%;position:relative;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;text-decoration:none;color:inherit;border:1px solid var(--linha);transition:transform .45s var(--ease),box-shadow .45s var(--ease);box-shadow:0 1px 2px rgba(17,42,64,.06),0 30px 60px -40px rgba(17,42,64,.55)}
+.porta:hover{box-shadow:0 1px 2px rgba(17,42,64,.06),0 40px 80px -36px rgba(17,42,64,.6)}
+.porta-clara{background:linear-gradient(180deg,var(--creme-2),#F7F5EC)}
+.porta-escura{background:radial-gradient(120% 120% at 100% 0%,#1B3A55,var(--marinho) 50%,var(--marinho-3));color:var(--creme);border-color:transparent}
+.porta-vitrine{position:relative;height:clamp(190px,22vw,240px);perspective:900px;overflow:hidden}
+.porta-texto{display:flex;flex-direction:column;gap:10px;padding:22px 24px 26px}
+.porta-num{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--laranja-texto)}
+.porta-escura .porta-num{color:var(--laranja)}
+.porta h3{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.03em;margin:0}
+.porta p{color:var(--tinta-2);margin:0}
+.porta-escura p{color:rgba(244,243,234,.75)}
+.porta-lista{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.porta-lista li{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--branco,#FBFAF5);border:1px solid var(--linha)}
+.porta-escura .porta-lista li{background:rgba(244,243,234,.08);border-color:rgba(244,243,234,.14)}
+.porta-ir{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-weight:800;font-size:16px}
+.porta-ir svg{width:20px;height:20px;transition:transform .35s var(--ease)}
+.porta:hover .porta-ir svg{transform:translateX(5px)}
+.porta-escura .porta-ir{color:var(--laranja)}
+/* vitrine da repaginação: site, busca e celular flutuando */
+.pv-site,.pv-busca,.pv-cel{position:absolute;border-radius:14px;box-shadow:0 24px 40px -22px rgba(17,42,64,.6);transition:transform .7s var(--ease)}
+.pv-site{left:8%;top:16%;width:54%;height:68%;background:linear-gradient(160deg,#20140b,#5a3418);padding:12% 8% 0;color:#FBF3E6;transform:rotateY(14deg) rotateX(6deg)}
+.pv-site .pv-bar{position:absolute;left:0;right:0;top:0;height:12%;background:rgba(255,255,255,.1)}
+.pv-site b{display:block;font-size:clamp(14px,1.6vw,18px);letter-spacing:-.02em}
+.pv-site b span{color:#F7B267}
+.pv-l{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.25);margin-top:8px}
+.pv-l.l1{width:80%}.pv-l.l2{width:55%}
+.pv-bt{display:block;width:40%;height:14px;border-radius:9px;background:#F7B267;margin-top:12px}
+.pv-busca{right:6%;top:12%;min-width:42%;white-space:nowrap;background:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:12px;transform:translateZ(40px) rotateY(-10deg);animation:flutuar 6s ease-in-out infinite}
+.pv-busca b{color:#1a4fb0;font-size:13px}
+.pv-busca span{color:#E8A317;letter-spacing:1px}
+.pv-lupa{width:14px;height:14px;border-radius:50%;border:2px solid var(--laranja)}
+.pv-cel{right:12%;bottom:-18%;width:24%;aspect-ratio:9/16;background:var(--marinho-3);padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:3px;align-content:start;border-radius:16px;transform:rotate(8deg) translateZ(60px);animation:flutuar 7s ease-in-out -2s infinite}
+.pv-cel i{aspect-ratio:1;border-radius:3px;background:linear-gradient(150deg,#20140b,#5a3418)}
+.pv-cel i:nth-child(even){background:#F4E6D2}
+.porta:hover .pv-site{transform:rotateY(4deg) rotateX(2deg) translateY(-4px)}
+@keyframes flutuar{50%{translate:0 -8px}}
+/* vitrine dos painéis */
+.pd-tela{position:absolute;left:9%;right:9%;top:14%;bottom:-10%;border-radius:16px;background:var(--creme);padding:14px;transform:rotateX(18deg);transform-origin:50% 100%;box-shadow:0 30px 50px -24px rgba(0,0,0,.6);transition:transform .7s var(--ease)}
+.porta:hover .pd-tela{transform:rotateX(6deg)}
+.pd-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pd-kpis i{font-style:normal;font-size:11px;font-weight:700;color:var(--tinta-2);background:#fff;border-radius:10px;padding:7px 9px;border:1px solid var(--linha)}
+.pd-kpis i b{display:block;font-size:clamp(15px,1.7vw,19px);color:var(--marinho);letter-spacing:-.02em}
+.pd-kpis i.on{background:var(--marinho);color:rgba(244,243,234,.7)}
+.pd-kpis i.on b{color:var(--laranja)}
+.pd-barras{display:flex;align-items:flex-end;gap:7px;height:60%;margin-top:12px}
+.pd-barras i{flex:1;height:var(--h);border-radius:6px 6px 2px 2px;background:var(--marinho);transform-origin:bottom;animation:barra 3.2s var(--ease) infinite alternate}
+.pd-barras i:nth-child(2n){animation-delay:-1s}.pd-barras i:nth-child(3n){animation-delay:-2s}
+.pd-barras i.on{background:var(--laranja)}
+@keyframes barra{from{transform:scaleY(.55)}}
+.pd-aviso{position:absolute;right:6%;top:8%;display:flex;align-items:center;gap:8px;background:#fff;color:var(--marinho);font-size:12.5px;font-weight:800;padding:8px 11px;border-radius:12px;box-shadow:0 20px 30px -16px rgba(0,0,0,.6);animation:flutuar 5s ease-in-out infinite}
+.pd-aviso i{font-style:normal;width:20px;height:20px;border-radius:6px;background:var(--laranja);display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){.pv-busca,.pv-cel,.pd-barras i,.pd-aviso{animation:none}}
+
+/* ---------- Botões ---------- */
+.botoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{--mx:0px;--my:0px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:999px;font:inherit;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;border:2px solid var(--marinho);transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .25s;transform:translate(var(--mx),var(--my));overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.btn-principal{background:linear-gradient(180deg,#FF9A2E,var(--laranja) 55%,#EE7A00);color:var(--marinho);border-color:var(--laranja);box-shadow:0 10px 30px -10px rgba(247,132,9,.75),inset 0 -3px 0 rgba(17,42,64,.18)}
+.btn-principal::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn-principal:hover::before{transform:translateX(120%)}
+.btn-principal:hover{box-shadow:0 16px 40px -12px rgba(247,132,9,.9),inset 0 -3px 0 rgba(17,42,64,.18)}
+.btn-secundario{background:transparent;color:var(--marinho)}
+.btn-secundario:hover{background:var(--marinho);color:var(--creme)}
+.btn:active{transform:translate(var(--mx),var(--my)) scale(.97)}
+.btn .seta{transition:transform .3s var(--ease)}
+.btn:hover .seta{transform:translateX(4px)}
+.btn-secundario:hover .seta{transform:translateY(3px)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ==========================================================
+   TOPO (hero): rede neural em canvas + chip 3D
+   ========================================================== */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-bottom:clamp(56px,9vw,110px)}
+.hero #rede{position:absolute;inset:0;width:100%;height:100%;z-index:-1;
+  -webkit-mask-image:radial-gradient(ellipse 62% 46% at 50% 66%,rgba(0,0,0,.06) 0%,rgba(0,0,0,.4) 60%,#000 100%);
+          mask-image:radial-gradient(ellipse 62% 46% at 50% 66%,rgba(0,0,0,.06) 0%,rgba(0,0,0,.4) 60%,#000 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:-1;background:linear-gradient(transparent,var(--creme))}
+.hero-conteudo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;padding-top:clamp(8px,3vw,30px)}
+
+.palco{--rx:0deg;--ry:0deg;--lx:50%;--ly:30%;--tam:clamp(132px,15vw,186px);position:relative;width:calc(var(--tam)*1.62);height:calc(var(--tam)*1.62);perspective:900px;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.palco:focus-visible{border-radius:28px}
+.chip-3d{position:absolute;left:50%;top:50%;width:170%;height:170%;transform:translate(-50%,-50%);max-width:none;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
+.palco.gl .chip-3d{opacity:1}
+.palco.gl .chip,.palco.gl .chao{opacity:0;transition:opacity .5s}
+.palco.gl .aura{inset:24%;opacity:.55}
+.chao{position:absolute;left:50%;bottom:2%;width:70%;height:16%;transform:translateX(calc(-50% + var(--ry)*-1.2)) ;border-radius:50%;background:radial-gradient(closest-side,rgba(17,42,64,.32),transparent);filter:blur(6px)}
+.aura{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(247,132,9,.42),rgba(247,132,9,0));filter:blur(10px);animation:respira 4.2s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.12);opacity:.75}}
+.chip{position:relative;width:var(--tam);height:var(--tam);transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));will-change:transform}
+.chip-pinos{position:absolute;max-width:none;inset:-31%;width:162%;height:162%;transform:translateZ(-10px);overflow:visible}
+.chip-pinos path,.chip-pinos line{stroke:var(--marinho);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.chip-pinos circle{fill:var(--marinho);transition:fill .3s}
+.chip-pinos .fluxo{stroke:var(--laranja);stroke-width:2.6;stroke-dasharray:7 120;stroke-dashoffset:0;animation:corre 2.6s linear infinite;filter:drop-shadow(0 0 3px rgba(247,132,9,.9))}
+@keyframes corre{to{stroke-dashoffset:-127}}
+.palco.ativo .chip-pinos circle{fill:var(--laranja)}
+.camada{position:absolute;inset:0;border-radius:24%;background:var(--marinho-2)}
+.face{position:absolute;inset:0;border-radius:24%;transform:translateZ(14px);overflow:hidden;
+  background:
+    radial-gradient(circle at var(--lx) var(--ly),rgba(255,255,255,.20),transparent 46%),
+    radial-gradient(circle at 50% 58%,rgba(247,132,9,.22),transparent 55%),
+    linear-gradient(150deg,#1A3B58 0%,var(--marinho) 55%,var(--marinho-3) 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -6px 14px rgba(0,0,0,.35)}
+.face::before{content:"";position:absolute;inset:9%;border-radius:18%;border:1.5px solid rgba(244,243,234,.10)}
+.face::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(244,243,234,.035) 0 1px,transparent 1px 12px),repeating-linear-gradient(0deg,rgba(244,243,234,.035) 0 1px,transparent 1px 12px)}
+.letra{position:absolute;inset:16%;width:68%;height:68%;transform:translateZ(22px);filter:drop-shadow(0 0 10px rgba(247,132,9,.7)) drop-shadow(0 4px 0 #B85F00)}
+.letra path{fill:var(--laranja)}
+.palco.ativo .letra{animation:acende .7s var(--ease)}
+@keyframes acende{40%{filter:drop-shadow(0 0 26px rgba(247,132,9,1)) drop-shadow(0 4px 0 #B85F00)}}
+
+.hero h1{font-size:clamp(30px,5.4vw,60px);max-width:17ch;letter-spacing:-.03em;word-spacing:.06em}
+@media (min-width:900px){.hero h1{max-width:21ch}.hero-conteudo{gap:20px}}
+.hero h1 .destaque{position:relative;white-space:nowrap}
+.hero h1 .destaque::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.16em;border-radius:99px;background:linear-gradient(90deg,var(--laranja),rgba(247,132,9,.25));transform-origin:left;transform:scaleX(0);animation:sublinha 1.1s .5s var(--ease) forwards;z-index:-1}
+@keyframes sublinha{to{transform:scaleX(1)}}
+.js .palavra{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(8px);animation:surge .9s var(--ease) forwards;animation-delay:calc(var(--i)*70ms + 120ms)}
+@keyframes surge{to{opacity:1;transform:none;filter:blur(0)}}
+.js .hero h1 .destaque::after{animation-delay:1.05s}
+.rolar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(17,42,64,.35);border-radius:14px;display:none}
+.rolar::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--laranja);animation:desce 1.8s var(--ease) infinite}
+@keyframes desce{0%{opacity:0;transform:translateY(-4px)}30%{opacity:1}80%,100%{opacity:0;transform:translateY(12px)}}
+@media (min-width:900px) and (min-height:860px){.rolar{display:block}}
+.hero .apoio{font-size:clamp(16.5px,2.1vw,20px);color:var(--tinta-2);max-width:58ch}
+.hero .botoes{margin-top:6px}
+
+/* ==========================================================
+   Dobras
+   ========================================================== */
+section{position:relative}
+.dobra{padding-block:clamp(64px,9vw,118px)}
+.cabeca{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;margin-bottom:clamp(36px,5vw,60px)}
+.cabeca h2{font-size:clamp(28px,4.6vw,50px);max-width:24ch}
+.cabeca{position:relative}
+.cabeca::before{content:"";position:absolute;left:50%;top:40%;width:min(520px,90%);height:180px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(247,132,9,.12),transparent);filter:blur(10px);z-index:-1;pointer-events:none}
+
+/* Revelar ao rolar */
+.js .revela{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--atraso,0s)}
+.js .revela.dentro{opacity:1;transform:none}
+
+/* Linha de troca de dobra: traço de circuito com nó */
+.costura{display:none;height:2px;width:var(--col);margin-inline:auto;background:linear-gradient(90deg,transparent,var(--linha) 15%,var(--linha) 85%,transparent);position:relative}
+.costura::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--creme);border:2px solid var(--marinho);box-shadow:0 0 0 5px var(--creme)}
+
+/* ---------- O problema ---------- */
+.problemas{display:grid;gap:16px;grid-template-columns:1fr;max-width:920px;margin-inline:auto}
+@media (min-width:720px){.problemas{grid-template-columns:1fr 1fr}}
+.cartao{--px:50%;--py:50%;position:relative;border-radius:var(--raio);background:linear-gradient(var(--creme-2),var(--creme-2)) padding-box,linear-gradient(160deg,rgba(255,255,255,.9),rgba(17,42,64,.14) 45%,rgba(17,42,64,.08)) border-box;border:1px solid transparent;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(17,42,64,.06),0 8px 24px -18px rgba(17,42,64,.35);padding:24px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s}
+.cartao::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--px) var(--py),rgba(247,132,9,.16),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}
+.cartao:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 4px rgba(17,42,64,.06),0 28px 50px -28px rgba(17,42,64,.5)}
+.cartao:hover::before{opacity:1}
+.problema{display:flex;gap:18px;align-items:center;min-height:118px}
+.problema p{font-size:18px;font-weight:600;line-height:1.4}
+.mini{flex:none;width:76px;height:76px;border-radius:18px;background:var(--creme);border:1px solid var(--linha);display:grid;place-items:center;overflow:hidden}
+.mini svg{width:56px;height:56px}
+.mini .tr{stroke:var(--marinho);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mini .fm{fill:var(--marinho)}
+.mini .fl{fill:var(--laranja)}
+/* animações dos mini-mockups (só rodam com a dobra na tela) */
+.vivo .bolha{animation:bolha 3.6s var(--ease) infinite;transform-box:fill-box;transform-origin:left bottom}
+.vivo .bolha.b2{animation-delay:.5s;transform-origin:right bottom}
+.vivo .bolha.b3{animation-delay:1s}
+@keyframes bolha{0%,8%{transform:scale(0);opacity:0}18%,80%{transform:scale(1);opacity:1}92%,100%{transform:scale(1);opacity:0}}
+.vivo .mao{animation:mao 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mao{0%,100%{transform:translate(0,0)}50%{transform:translate(-10px,6px)}}
+.celula{fill:transparent}
+.vivo .celula{animation:celula 2.8s steps(1) infinite}
+.vivo .celula.c2{animation-delay:.7s}.vivo .celula.c3{animation-delay:1.4s}.vivo .celula.c4{animation-delay:2.1s}
+@keyframes celula{0%{fill:var(--laranja)}25%,100%{fill:transparent}}
+.vivo .ponteiro{animation:gira 3s linear infinite;transform-origin:28px 28px}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* ---------- Como funciona: circuito que se desenha com a rolagem ---------- */
+.passos{position:relative;max-width:760px;margin-inline:auto;--p:0}
+.trilha{position:absolute;left:27px;top:28px;bottom:28px;width:2px;background:var(--linha);border-radius:2px}
+.trilha::after{content:"";position:absolute;left:0;top:0;width:100%;height:calc(var(--p)*100%);background:linear-gradient(var(--laranja),var(--laranja));box-shadow:0 0 12px rgba(247,132,9,.8);border-radius:2px}
+.passo{position:relative;display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:start;padding-block:16px}
+.no{position:relative;z-index:1;width:56px;height:56px;border-radius:16px;background:var(--creme);border:2px solid var(--marinho);display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:18px;transition:background-color .5s,color .5s,box-shadow .5s,border-color .5s}
+.no i{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;transition:background-color .5s,border-color .5s}
+.passo.aceso .no i{background:var(--laranja);border-color:var(--laranja);box-shadow:0 0 10px var(--laranja)}
+.passo.aceso .no{background:var(--marinho);color:var(--laranja);box-shadow:0 0 0 6px rgba(247,132,9,.18),0 10px 24px -10px rgba(17,42,64,.6)}
+.passo .cartao{padding:24px 26px}
+.passo h3{font-size:clamp(21px,2.6vw,26px);margin-bottom:8px}
+.passo p{color:var(--tinta-2);font-size:17px}
+.passo .num{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--laranja-texto);margin-bottom:10px;font-weight:700}
+@media (min-width:900px){
+  .passos{max-width:1080px}
+  .passos ol{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .passo{grid-template-columns:1fr;gap:22px;padding-block:0}
+  .trilha{left:28px;right:28px;top:27px;bottom:auto;width:auto;height:2px}
+  .trilha::after{width:calc(var(--p)*100%);height:100%}
+  .passo .cartao{height:100%;padding:28px}
+  .passo.aceso .cartao{border-color:rgba(247,132,9,.45);box-shadow:0 24px 50px -30px rgba(247,132,9,.55)}
+}
+
+/* ---------- O que a gente faz ---------- */
+.servicos{display:grid;gap:14px;grid-template-columns:1fr;max-width:980px;margin-inline:auto}
+@media (max-width:639px){.servicos .servico{flex-direction:row;justify-content:flex-start;align-items:center;min-height:0;gap:22px}.servicos .servico .indice{display:none}.servicos .servico .linha-topo{flex:none;padding:12px 12px 0 0}}
+@media (min-width:640px){.servicos{grid-template-columns:repeat(2,1fr)}.servico:first-child{grid-column:1/-1}}
+@media (min-width:980px){.servicos{grid-template-columns:1.3fr 1fr 1fr;max-width:1080px}.servico:first-child{grid-column:1;grid-row:1/span 2}}
+/* inclinação 3D dos cartões (o JS só liga com mouse) */
+.inclina{--tx:0deg;--ty:0deg;transform:perspective(900px) rotateX(var(--ty)) rotateY(var(--tx))}
+.inclina:hover{transform:perspective(900px) rotateX(var(--ty)) rotateY(var(--tx)) translateY(-4px)}
+/* cartão em destaque (marinho) */
+.servico.destaque-card{background:linear-gradient(160deg,#1A3B58,var(--marinho) 60%,var(--marinho-3)) padding-box,linear-gradient(160deg,rgba(247,132,9,.6),rgba(17,42,64,.2) 50%) border-box;color:var(--creme);border-color:transparent;min-height:300px}
+.servico.destaque-card::before{background:radial-gradient(300px circle at var(--px) var(--py),rgba(247,132,9,.28),transparent 70%)}
+.servico.destaque-card h3{font-size:clamp(24px,2.6vw,30px);line-height:1.15}
+.servico.destaque-card .icone{background:var(--laranja)}
+.servico.destaque-card .icone svg{stroke:var(--marinho)}
+.servico.destaque-card .icone svg .ac{stroke:var(--creme)}
+.servico.destaque-card .icone::before,.servico.destaque-card .icone::after{background:var(--laranja)}
+.servico.destaque-card .indice{color:rgba(244,243,234,.6)}
+.conversa{display:flex;flex-direction:column;gap:8px;margin-block:4px}
+.conversa i{display:block;height:30px;border-radius:15px 15px 15px 4px;background:rgba(244,243,234,.12);width:62%}
+.conversa i:nth-child(2){align-self:flex-end;width:48%;border-radius:15px 15px 4px 15px;background:var(--laranja)}
+.conversa i:nth-child(3){width:70%}
+.conversa i:nth-child(4){align-self:flex-end;width:40%;border-radius:15px 15px 4px 15px;background:var(--laranja)}
+.vivo .conversa i{animation:chega 6s var(--ease) infinite}
+.vivo .conversa i:nth-child(2){animation-delay:.7s}.vivo .conversa i:nth-child(3){animation-delay:1.4s}.vivo .conversa i:nth-child(4){animation-delay:2.1s}
+@keyframes chega{0%{opacity:0;transform:translateY(10px) scale(.96)}8%,82%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-6px)}}
+@media (max-width:639px){.servico.destaque-card{flex-direction:column!important;align-items:stretch!important;min-height:0}.servico.destaque-card .conversa{display:none}}
+.servico{display:flex;flex-direction:column;gap:18px;min-height:170px;justify-content:space-between}
+.servico h3{font-size:20px;line-height:1.25;letter-spacing:-.015em}
+.icone{position:relative;width:54px;height:54px;border-radius:15px;background:var(--marinho);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.icone svg{width:28px;height:28px;stroke:var(--creme);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.icone svg .ac{stroke:var(--laranja)}
+.icone::before,.icone::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--marinho);transition:background-color .3s}
+.icone::before{left:50%;top:-12px;margin-left:-3.5px;box-shadow:0 5px 0 -2px var(--marinho)}
+.icone::after{top:50%;right:-12px;margin-top:-3.5px}
+.servico:hover .icone{transform:rotate(-6deg) scale(1.06)}
+.servico:hover .icone::before,.servico:hover .icone::after{background:var(--laranja)}
+.servico .indice{font-family:var(--mono);font-size:13px;color:var(--tinta-2);letter-spacing:.06em}
+.servico .linha-topo{display:flex;justify-content:space-between;align-items:flex-start}
+
+/* ---------- Caso real: a única dobra marinho ---------- */
+.moldura{padding-inline:clamp(8px,1.4vw,16px)}
+.caso{background:var(--marinho);color:var(--creme);border-radius:clamp(24px,4vw,44px);overflow:hidden;isolation:isolate;position:relative}
+.caso .etiqueta{color:#FFB466}
+.caso-fundo{position:absolute;inset:0;z-index:-1;width:100%;height:100%;opacity:.9}
+.caso-fundo .tr{stroke:rgba(244,243,234,.10);stroke-width:1.5;fill:none}
+.caso-fundo circle{fill:rgba(244,243,234,.16)}
+.caso-fundo .pulso{stroke:var(--laranja);stroke-width:2;fill:none;stroke-dasharray:14 600;animation:pulsa 5s linear infinite;filter:drop-shadow(0 0 4px var(--laranja))}
+.caso-fundo .pulso.p2{animation-duration:6.5s;animation-delay:-2s}
+.caso-fundo .pulso.p3{animation-duration:7.5s;animation-delay:-4s}
+@keyframes pulsa{from{stroke-dashoffset:614}to{stroke-dashoffset:0}}
+.caso-corpo{max-width:820px;margin-inline:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px;padding:clamp(64px,10vw,120px) clamp(22px,5vw,40px)}
+.caso blockquote{margin:0;font-size:clamp(22px,3.4vw,36px);line-height:1.32;font-weight:600;letter-spacing:-.015em}
+.caso blockquote strong{color:var(--laranja);font-weight:750}
+.caso-vitrine{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.caso-vitrine span{width:84px;height:58px;border-radius:12px;border:1.5px solid rgba(244,243,234,.18);background:linear-gradient(160deg,rgba(244,243,234,.08),rgba(244,243,234,.02));position:relative;overflow:hidden}
+.caso-vitrine span::before{content:"";position:absolute;left:10px;right:10px;bottom:10px;height:3px;border-radius:3px;background:rgba(244,243,234,.25);box-shadow:0 -8px 0 rgba(244,243,234,.15)}
+.caso-vitrine span::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(247,132,9,.35) 50%,transparent 65%);transform:translateX(-110%)}
+.vivo .caso-vitrine span::after{animation:varre 3.2s var(--ease) infinite}
+.caso-vitrine span:nth-child(2)::after{animation-delay:.25s}.caso-vitrine span:nth-child(3)::after{animation-delay:.5s}
+@keyframes varre{0%{transform:translateX(-110%)}45%,100%{transform:translateX(110%)}}
+
+/* ---------- Para quem ---------- */
+.para-quem{max-width:820px;margin-inline:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px}
+.para-quem p{font-size:clamp(22px,3.2vw,34px);line-height:1.3;font-weight:650;letter-spacing:-.015em}
+.para-quem p .suave{color:var(--tinta-2);font-weight:550}
+.para-quem h2{font-size:clamp(28px,4vw,46px);font-weight:800;max-width:20ch}
+.necessidades{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:880px;text-align:left}
+.necessidades .cartao{display:flex;gap:16px;align-items:flex-start;padding:22px}
+.necessidades h3{margin:0 0 4px;font-size:clamp(18px,1.9vw,21px);font-weight:800;letter-spacing:-.02em}
+.necessidades p{margin:0;font-size:16px;line-height:1.45;font-weight:500;color:var(--tinta-2);letter-spacing:0}
+.nec-ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--marinho);display:grid;place-items:center}
+.nec-ic svg{width:24px;height:24px;stroke:var(--creme);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nec-ic .ac{stroke:var(--laranja)}
+.necessidades .nec-larga{grid-column:1/-1;justify-content:center;background:linear-gradient(var(--marinho),var(--marinho)) padding-box,linear-gradient(160deg,rgba(247,132,9,.6),rgba(17,42,64,.4)) border-box}
+.necessidades .nec-larga h3{color:var(--creme)}
+.necessidades .nec-larga p{color:rgba(244,243,234,.78);max-width:52ch}
+.necessidades .nec-larga .nec-ic{background:var(--laranja)}
+.necessidades .nec-larga .nec-ic svg{stroke:var(--marinho)}
+.necessidades .nec-larga .nec-ic .ac{stroke:var(--marinho)}
+@media (max-width:640px){.necessidades{grid-template-columns:1fr}.necessidades .nec-larga{justify-content:flex-start}}
+.constelacao{width:min(520px,100%);height:auto}
+.constelacao .tr{stroke:var(--marinho);stroke-width:1.6;fill:none;opacity:.35}
+.constelacao .lig{stroke:var(--laranja);stroke-width:2;fill:none;stroke-dasharray:6 8;animation:corre2 1.6s linear infinite}
+@keyframes corre2{to{stroke-dashoffset:-28}}
+.constelacao .nf{fill:var(--creme);stroke:var(--marinho);stroke-width:2}
+.constelacao .ic{stroke:var(--marinho);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.constelacao .centro{fill:var(--marinho)}
+
+/* ---------- Chamada final ---------- */
+.final{text-align:center;overflow:hidden;padding-top:0}
+.final .caso{padding:clamp(70px,11vw,130px) clamp(22px,5vw,40px)}
+.final .final-corpo{display:flex;flex-direction:column;align-items:center;gap:30px}
+.final h2{color:var(--creme)}
+.final .final-chip rect{fill:#1B3A55}
+.final .final-chip .tr{stroke:rgba(244,243,234,.55)}
+.final .btn-principal{box-shadow:0 16px 46px -12px rgba(247,132,9,.85),inset 0 -3px 0 rgba(17,42,64,.18)}
+.final h2{font-size:clamp(30px,5.4vw,60px);max-width:18ch}
+.final-chip{width:84px;height:84px}
+.final-chip .tr{stroke:var(--marinho);stroke-width:2.6;fill:none;stroke-linecap:round}
+.final-chip .fl{fill:var(--laranja)}
+.final-chip .pulso{stroke:var(--laranja);stroke-width:2.6;fill:none;stroke-dasharray:5 60;animation:corre3 2s linear infinite}
+@keyframes corre3{to{stroke-dashoffset:-65}}
+.final .btn{min-height:60px;font-size:18px;padding-inline:30px}
+
+/* ---------- Rodapé ---------- */
+.rodape{border-top:1px solid var(--linha);padding-block:34px 40px;font-size:15px;color:var(--tinta-2)}
+.rodape .wrap{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.rodape .marca{color:var(--marinho)}
+.rodape .dados{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+.rodape .direitos{font-size:13px;opacity:.75}
+.pendente{font-family:var(--mono);font-size:.92em;background:rgba(247,132,9,.14);color:var(--laranja-texto);padding:1px 6px;border-radius:6px}
+
+/* ---------- Reduzir movimento ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .js .revela{opacity:1;transform:none}
+  .js .palavra{opacity:1;transform:none;filter:none}
+  .inclina,.inclina:hover{transform:none}
+  .conversa i{opacity:1;transform:none}
+  .hero h1 .destaque::after{transform:scaleX(1)}
+  .chip-pinos .fluxo,.caso-fundo .pulso,.final-chip .pulso{display:none}
+}
+@media (max-width:720px){.topo-link{display:none}}
+@media (max-width:360px){.hero h1{font-size:27px}}
+@media (max-width:420px){
+  body{font-size:16px}
+  .topo-barra .wrap{padding-block:14px}
+  .marca{font-size:20px}.marca svg{width:36px;height:36px}
+  .hero-conteudo{gap:16px}
+  .palco{--tam:112px}
+  .btn{width:100%}
+  .topo-barra .btn{width:auto}
+  .topo-barra .btn-mini .rotulo{display:none}
+  .btn-mini{padding:8px 12px;min-height:42px}
+  .topo-link{display:none}
+  .problema{gap:14px;min-height:0}
+  .mini{width:64px;height:64px}.mini svg{width:48px;height:48px}
+  .problema p{font-size:17px}
+  .passo{grid-template-columns:44px 1fr;gap:14px}
+  .no{width:44px;height:44px;border-radius:13px;font-size:16px}
+  .trilha{left:21px}
+  .passo .cartao{padding:20px}
+}
+@media (max-height:700px) and (max-width:420px){.palco{--tam:92px}.hero h1{font-size:28px}.hero-conteudo{gap:12px}.hero .apoio{font-size:15.5px}.btn{min-height:50px;padding-block:11px}.hero .botoes{gap:10px;margin-top:2px}}
+@media (max-height:600px) and (max-width:340px){.palco{--tam:74px}.hero h1{font-size:25px}.hero .apoio{font-size:15px;line-height:1.45}.topo-barra .wrap{padding-block:10px}}
+
+/* ==========================================================
+   LAPIDAÇÃO v7 · letras finas, formas arredondadas, acabamento suave
+   (vem por último: vale por cima do que está acima)
+   ========================================================== */
+:root{--raio:34px;--tinta-2:#4A5B6B;--sombra-suave:0 1px 1px rgba(17,42,64,.03),0 12px 32px -18px rgba(17,42,64,.22),0 40px 70px -50px rgba(17,42,64,.28)}
+body{font-weight:400;letter-spacing:-.003em;line-height:1.6}
+/* títulos finos e elegantes */
+h1,h2{font-weight:300;letter-spacing:-.045em;line-height:1.04}
+h3{font-weight:500;letter-spacing:-.025em}
+.hero h1{font-weight:200;font-size:clamp(34px,6.2vw,74px);letter-spacing:-.05em;word-spacing:.04em;line-height:1.02}
+.hero h1 .destaque{font-weight:500;color:var(--marinho)}
+.hero h1 .destaque::after{height:.09em;bottom:.04em;opacity:.9}
+.hero .apoio{font-weight:300;font-size:clamp(17px,2.1vw,21px);line-height:1.55;color:var(--tinta-2)}
+.cabeca h2,.para-quem h2{font-weight:300}
+.cabeca h2{font-size:clamp(30px,4.8vw,56px)}
+.para-quem h2{font-size:clamp(30px,4.4vw,52px)}
+.final h2{font-weight:200;letter-spacing:-.05em}
+.problema p{font-weight:400;font-size:18px;color:var(--marinho)}
+.passo h3{font-weight:500;font-size:clamp(21px,2.4vw,25px)}
+.passo p{font-weight:300;font-size:17px}
+.passo .num{font-weight:500;font-size:12px;letter-spacing:.22em}
+.necessidades h3{font-weight:500}
+.necessidades p{font-weight:300;font-size:16.5px}
+.para-quem > p{font-weight:300;letter-spacing:-.025em}
+.para-quem p .suave{font-weight:300;color:var(--laranja-texto)}
+.marca{font-weight:600;letter-spacing:-.03em}
+.topo-link{font-weight:400}
+.etiqueta{font-weight:500;font-size:11.5px;letter-spacing:.24em;padding:8px 16px 8px 13px;background:rgba(255,255,255,.55);border-color:rgba(247,132,9,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.etiqueta::before{width:7px;height:7px}
+/* botões: mais leves, mais redondos */
+.btn{font-weight:500;letter-spacing:-.01em;min-height:58px;padding:15px 30px}
+.btn-principal{background:linear-gradient(180deg,#FF9F3A,var(--laranja) 60%,#F07B00);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 14px 34px -14px rgba(247,132,9,.85)}
+.btn-principal:hover{box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 20px 44px -14px rgba(247,132,9,.95)}
+.btn-secundario{border-width:1px;border-color:rgba(17,42,64,.28);background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn-mini{min-height:46px;padding:9px 20px}
+/* cartões: vidro claro, cantos grandes, sombra macia */
+.cartao{border-radius:var(--raio);padding:28px;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(251,250,245,.55)) padding-box,linear-gradient(160deg,rgba(255,255,255,.95),rgba(17,42,64,.08) 55%,rgba(17,42,64,.05)) border-box;box-shadow:var(--sombra-suave);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cartao:hover{box-shadow:0 1px 1px rgba(17,42,64,.03),0 18px 40px -20px rgba(17,42,64,.28),0 50px 90px -50px rgba(17,42,64,.35)}
+.problemas{gap:18px}
+.mini{border-radius:50%;background:var(--branco,#FBFAF5);border-color:rgba(17,42,64,.08);box-shadow:0 8px 20px -14px rgba(17,42,64,.4)}
+.mini .tr{stroke-width:2}
+.no{border-radius:50%;border-width:1.5px}
+.trilha{width:1.5px}
+.passo .cartao{padding:30px}
+.nec-ic{border-radius:50%;width:52px;height:52px}
+.nec-ic svg{stroke-width:1.7}
+.necessidades{gap:16px}
+.necessidades .cartao{padding:26px 28px;align-items:center}
+.necessidades .nec-larga{background:radial-gradient(120% 160% at 100% 0%,#1E4262,var(--marinho) 55%,var(--marinho-3)) padding-box,linear-gradient(160deg,rgba(247,132,9,.55),rgba(17,42,64,.3)) border-box;padding:30px 32px}
+.constelacao .tr{stroke-width:1.2}
+.constelacao .nf{stroke-width:1.4;fill:#FBFAF5}
+.constelacao .ic{stroke-width:1.5}
+.constelacao .centro{rx:22px}
+.final .caso{border-radius:clamp(30px,5vw,56px)}
+.final .btn{min-height:62px;font-weight:500}
+.dobra{padding-block:clamp(76px,10vw,140px)}
+/* topo: o vidro do cabeçalho mais redondo e limpo */
+.topo-barra.rolou .wrap{background:rgba(251,250,245,.7);border-color:rgba(17,42,64,.07);box-shadow:0 10px 36px -22px rgba(17,42,64,.4)}
+@media (max-width:420px){
+  .cartao{padding:22px}
+  .passo .cartao{padding:22px}
+  .no{border-radius:50%}
+  .hero h1{font-size:clamp(31px,9.4vw,40px)}
+  .necessidades .cartao{padding:22px;align-items:flex-start}
+  .necessidades .nec-larga{padding:24px 22px}
+}
+.hero #rede{opacity:.6}
+@media (max-width:720px){.hero #rede{opacity:.35}}
+@media (min-width:900px){.passos ol{align-items:stretch}.passo{grid-template-rows:auto 1fr}}
+@media (max-width:360px){.hero h1{font-size:29px}}
+@media (max-height:700px) and (max-width:420px){.hero h1{font-size:30px}}
+@media (max-height:600px) and (max-width:340px){.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="progresso" id="progresso" aria-hidden="true"></div>
+
+<!-- Símbolo do logo, reutilizado no cabeçalho e no rodapé -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo-chip" viewBox="0 0 100 100">
+      <g stroke="#112A40" stroke-width="4.2" stroke-linecap="round" fill="none">
+        <path d="M50 26V9"/><path d="M36 26V19L23 11"/><path d="M64 26V19L77 11"/>
+        <path d="M50 74V91"/><path d="M36 74V81L23 89"/><path d="M64 74V81L77 89"/>
+        <path d="M26 50H9"/><path d="M74 50H91"/>
+      </g>
+      <g fill="#112A40" class="pino-ponta">
+        <circle cx="50" cy="8" r="5.2"/><circle cx="21" cy="10" r="5.2"/><circle cx="79" cy="10" r="5.2"/>
+        <circle cx="50" cy="92" r="5.2"/><circle cx="21" cy="90" r="5.2"/><circle cx="79" cy="90" r="5.2"/>
+        <circle cx="8" cy="50" r="5.2"/><circle cx="92" cy="50" r="5.2"/>
+      </g>
+      <rect x="25" y="25" width="50" height="50" rx="11" fill="#112A40"/>
+      <path fill="#F78409" fill-rule="evenodd" d="M45.2 32.5h9.6L67 68h-9.2l-2.6-7.8H44.8L42.2 68H33Zm1.9 20.6h5.8L50 43.6Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topo-barra" id="barra">
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Prompt.IA, início">
+      <svg aria-hidden="true"><use href="#logo-chip"/></svg>
+      <span>Prompt.IA</span>
+    </a>
+    <div class="topo-acoes">
+      <a class="topo-link" href="#como-funciona">Como funciona</a>
+      <a class="btn btn-principal btn-mini" data-whatsapp href="https://wa.me/5541999317820" aria-label="Marcar uma consulta pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3Z"/></svg><span class="rotulo">Marcar consulta</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <!-- ======================= TOPO ======================= -->
+  <section class="hero" id="topo" aria-labelledby="titulo">
+    <canvas id="rede" aria-hidden="true"></canvas>
+    <div class="wrap hero-conteudo">
+      <div class="palco" id="palco" role="img" aria-label="Chip da Prompt.IA com o A laranja, que reage ao movimento" tabindex="0">
+        <div class="aura" aria-hidden="true"></div>
+        <div class="chao" aria-hidden="true"></div>
+        <div class="chip" id="chip" aria-hidden="true">
+          <svg class="chip-pinos" viewBox="-31 -31 162 162">
+            <!-- 8 pinos de circuito, como no logo -->
+            <path d="M50 0V-22"/><path d="M28 0V-10L10 -22"/><path d="M72 0V-10L90 -22"/>
+            <path d="M50 100V122"/><path d="M28 100V110L10 122"/><path d="M72 100V110L90 122"/>
+            <path d="M0 50H-22"/><path d="M100 50H122"/>
+            <path class="fluxo" d="M50 0V-22"/><path class="fluxo" style="animation-delay:-.9s" d="M72 100V110L90 122"/>
+            <path class="fluxo" style="animation-delay:-1.7s" d="M0 50H-22"/><path class="fluxo" style="animation-delay:-.4s" d="M28 0V-10L10 -22"/>
+            <path class="fluxo" style="animation-delay:-2.1s" d="M100 50H122"/><path class="fluxo" style="animation-delay:-1.2s" d="M28 100V110L10 122"/>
+            <circle cx="50" cy="-23" r="5.5"/><circle cx="8" cy="-23.5" r="5.5"/><circle cx="92" cy="-23.5" r="5.5"/>
+            <circle cx="50" cy="123" r="5.5"/><circle cx="8" cy="123.5" r="5.5"/><circle cx="92" cy="123.5" r="5.5"/>
+            <circle cx="-23" cy="50" r="5.5"/><circle cx="123" cy="50" r="5.5"/>
+          </svg>
+          <!-- espessura do chip: camadas empilhadas em Z -->
+          <div class="camada" style="transform:translateZ(0);background:#0B1D2D"></div>
+          <div class="camada" style="transform:translateZ(2px);background:#0D2135"></div>
+          <div class="camada" style="transform:translateZ(4px);background:#102740"></div>
+          <div class="camada" style="transform:translateZ(6px);background:#132C45"></div>
+          <div class="camada" style="transform:translateZ(8px);background:#16314B"></div>
+          <div class="camada" style="transform:translateZ(10px);background:#183551"></div>
+          <div class="camada" style="transform:translateZ(12px);background:#1B3A55"></div>
+          <div class="face"></div>
+          <svg class="letra" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M40.5 14h19L86 86H67.5l-5-15h-25l-5 15H14Zm1.5 42h16L50 31.5Z"/></svg>
+        </div>
+      </div>
+
+      <h1 id="titulo">Soluções em <span class="destaque">inteligência artificial</span> para a sua empresa.</h1>
+      <p class="apoio">Chame a gente no WhatsApp e marque uma consulta. Conhecemos a sua empresa de perto e mostramos onde a IA pode trabalhar por você.</p>
+      <div class="botoes">
+        <a class="btn btn-principal magnetico" data-whatsapp href="https://wa.me/5541999317820">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3Z"/></svg>
+          Marcar uma consulta
+        </a>
+        <a class="btn btn-secundario magnetico" href="#como-funciona">
+          Como funciona
+          <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+    <span class="rolar" aria-hidden="true"></span>
+  </section>
+
+  <!-- ======================= OPORTUNIDADES ======================= -->
+  <section class="dobra" id="problema" aria-labelledby="t-problema">
+    <div class="wrap">
+      <div class="cabeca revela">
+        <span class="etiqueta">Oportunidades</span>
+        <h2 id="t-problema">Tem tempo e cliente escapando que a sua empresa pode recuperar.</h2>
+      </div>
+      <ul class="problemas" role="list" style="list-style:none;padding:0;margin:0 auto">
+        <li class="cartao problema inclina revela" style="--atraso:.05s">
+          <div class="mini" aria-hidden="true">
+            <svg viewBox="0 0 56 56">
+              <rect class="bolha fm" x="5" y="8" width="26" height="11" rx="5.5"/>
+              <rect class="bolha b2 fl" x="22" y="23" width="29" height="11" rx="5.5"/>
+              <rect class="bolha b3 fm" x="5" y="38" width="22" height="11" rx="5.5"/>
+            </svg>
+          </div>
+          <p>Responder as mesmas perguntas no WhatsApp, o dia inteiro.</p>
+        </li>
+        <li class="cartao problema inclina revela" style="--atraso:.12s">
+          <div class="mini" aria-hidden="true">
+            <svg viewBox="0 0 56 56">
+              <path class="tr" d="M8 20 28 10l20 10v22L28 52 8 42Z"/><path class="tr" d="M8 20l20 10 20-10M28 30v22"/>
+              <g class="mao"><circle class="fl" cx="44" cy="40" r="6"/></g>
+            </svg>
+          </div>
+          <p>Atualizar estoque e anúncio na mão.</p>
+        </li>
+        <li class="cartao problema inclina revela" style="--atraso:.19s">
+          <div class="mini" aria-hidden="true">
+            <svg viewBox="0 0 56 56">
+              <rect class="tr" x="6" y="8" width="44" height="40" rx="5"/>
+              <path class="tr" d="M6 21h44M6 34h44M21 8v40M36 8v40"/>
+              <rect class="celula" x="22.5" y="22.5" width="12" height="10"/>
+              <rect class="celula c2" x="37.5" y="35.5" width="11" height="11"/>
+              <rect class="celula c3" x="7.5" y="35.5" width="12" height="11"/>
+              <rect class="celula c4" x="37.5" y="22.5" width="11" height="10"/>
+            </svg>
+          </div>
+          <p>A planilha que ninguém mantém em dia.</p>
+        </li>
+        <li class="cartao problema inclina revela" style="--atraso:.26s">
+          <div class="mini" aria-hidden="true">
+            <svg viewBox="0 0 56 56">
+              <circle class="tr" cx="28" cy="28" r="20"/>
+              <path class="tr ponteiro" d="M28 28V14"/>
+              <path class="tr" d="M28 28h9"/>
+              <circle class="fl" cx="28" cy="28" r="3.2"/>
+            </svg>
+          </div>
+          <p>O cliente que desistiu porque ninguém respondeu a tempo.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="costura" aria-hidden="true"></div>
+
+  <!-- ======================= COMO FUNCIONA ======================= -->
+  <section class="dobra" id="como-funciona" aria-labelledby="t-como">
+    <div class="wrap">
+      <div class="cabeca revela">
+        <span class="etiqueta">Como funciona</span>
+        <h2 id="t-como" class="sr-only">Como funciona</h2>
+      </div>
+      <div class="passos" id="passos">
+        <div class="trilha" aria-hidden="true"></div>
+        <ol style="list-style:none;padding:0;margin:0">
+        <li class="passo revela">
+          <div class="no" aria-hidden="true"><i></i></div>
+          <div class="cartao"><span class="num" aria-hidden="true">PASSO 01</span><h3>1. Você chama no WhatsApp.</h3><p>Conta em poucas palavras o que a sua empresa faz e o que mais toma o seu tempo.</p></div>
+        </li>
+        <li class="passo revela">
+          <div class="no" aria-hidden="true"><i></i></div>
+          <div class="cartao"><span class="num" aria-hidden="true">PASSO 02</span><h3>2. Consulta na sua empresa.</h3><p>A gente conhece a sua rotina de perto e mostra onde a IA pode ajudar.</p></div>
+        </li>
+        <li class="passo revela">
+          <div class="no" aria-hidden="true"><i></i></div>
+          <div class="cartao"><span class="num" aria-hidden="true">PASSO 03</span><h3>3. Solução sob medida.</h3><p>Você recebe o que faz sentido para o seu caso, não um pacote pronto.</p></div>
+        </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="costura" aria-hidden="true"></div>
+
+  <!-- ======================= PARA QUEM ======================= -->
+  <section class="dobra" id="para-quem" aria-labelledby="t-quem">
+    <div class="wrap para-quem">
+      <span class="etiqueta revela">Para quem</span>
+      <h2 id="t-quem" class="revela">Para a empresa que precisa dar o próximo passo.</h2>
+      <svg class="constelacao revela" viewBox="0 0 520 196" aria-hidden="true">
+        <path class="tr" d="M260 85H170L130 45H60M260 85H350L390 45H460M260 85H190L150 125H60M260 85H330L370 125H460"/>
+        <path class="lig" d="M260 85H170L130 45H60"/><path class="lig" style="animation-delay:-.4s" d="M260 85H350L390 45H460"/>
+        <path class="lig" style="animation-delay:-.8s" d="M260 85H190L150 125H60"/><path class="lig" style="animation-delay:-1.2s" d="M260 85H330L370 125H460"/>
+        <!-- reposicionar -->
+        <circle class="nf" cx="40" cy="45" r="24"/><path class="ic" d="M30 47a10 10 0 0 1 17-9M50 43a10 10 0 0 1-17 9M47 32v6h-6M33 58v-6h6"/>
+        <!-- organizar setor -->
+        <circle class="nf" cx="480" cy="45" r="24"/><path class="ic" d="M469 36h22v18h-22ZM476 36v18M484 36v18"/>
+        <!-- novos clientes -->
+        <circle class="nf" cx="40" cy="125" r="24"/><circle class="ic" cx="36" cy="120" r="4.5"/><path class="ic" d="M27 135a9 9 0 0 1 18 0M49 117v8M45 121h8"/>
+        <!-- atendimento 24 horas -->
+        <circle class="nf" cx="480" cy="125" r="24"/><circle class="ic" cx="480" cy="125" r="10"/><path class="ic" d="M480 119v6l4 3"/>
+        <!-- impulsionamento -->
+        <path class="tr" d="M260 107V148"/><path class="lig" style="animation-delay:-.6s" d="M260 107V148"/>
+        <circle class="nf" cx="260" cy="170" r="22"/><path class="ic" d="M250 167v6h4l9 5v-16l-9 5ZM254 173l2 5M266 167.5a4 4 0 0 1 0 5"/>
+        <rect class="centro" x="238" y="63" width="44" height="44" rx="10"/>
+        <path fill="#F78409" fill-rule="evenodd" d="M257 70h6l8 22h-5.7l-1.6-4.8h-7.4L254.7 92H249Zm1.2 12.6h3.6L260 76.8Z"/>
+      </svg>
+      <ul class="necessidades" role="list">
+        <li class="cartao inclina revela" style="--atraso:.04s"><span class="nec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 13.7-5.6M20 11a8 8 0 0 1-13.7 5.6"/><path class="ac" d="M18 3v5h-5M6 21v-5h5"/></svg></span><div><h3>Reposicionar a empresa</h3><p>Mudar a forma como o cliente vê a sua empresa, no digital e fora dele.</p></div></li>
+        <li class="cartao inclina revela" style="--atraso:.1s"><span class="nec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path class="ac" d="M15 4v16"/></svg></span><div><h3>Organizar um setor</h3><p>Estoque, agenda, orçamentos ou vendas: cada coisa no seu lugar.</p></div></li>
+        <li class="cartao inclina revela" style="--atraso:.16s"><span class="nec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path class="ac" d="M19 8v6M16 11h6"/></svg></span><div><h3>Trazer novos clientes</h3><p>Ser encontrada por quem já procura o que você vende.</p></div></li>
+        <li class="cartao inclina revela" style="--atraso:.22s"><span class="nec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="ac" d="M12 7v5l3 2"/></svg></span><div><h3>Atendimento 24 horas</h3><p>Responder o cliente na hora, até de madrugada e no domingo.</p></div></li>
+        <li class="cartao inclina revela nec-larga" style="--atraso:.28s"><span class="nec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l8 5V5L6 10Z"/><path class="ac" d="M18 9a4 4 0 0 1 0 6M20.5 6.5a8 8 0 0 1 0 11"/></svg></span><div><h3>Impulsionar a empresa</h3><p>Precisa aparecer no mundo digital? Também temos a solução: anúncios para a sua empresa ser vista por quem está perto.</p></div></li>
+      </ul>
+      <p class="revela">Se a sua empresa está em um desses momentos, <span class="suave">a gente conversa.</span></p>
+    </div>
+  </section>
+
+  <div class="costura" aria-hidden="true"></div>
+
+  <!-- ======================= CHAMADA FINAL ======================= -->
+  <section class="dobra final moldura" id="contato" aria-labelledby="t-final">
+    <div class="caso">
+      <svg class="caso-fundo" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="tr" d="M0 120H260L320 180H520M0 480H180L240 420H460L520 360H700M1200 90H960L900 150H760M1200 510H1010L950 450H780L720 390M600 0V60L660 120M600 600V540L540 480"/>
+        <path class="pulso" d="M0 120H260L320 180H520"/>
+        <path class="pulso p2" d="M1200 510H1010L950 450H780L720 390"/>
+        <path class="pulso p3" d="M1200 90H960L900 150H760"/>
+        <circle cx="520" cy="180" r="5"/><circle cx="700" cy="360" r="5"/><circle cx="760" cy="150" r="5"/><circle cx="720" cy="390" r="5"/><circle cx="660" cy="120" r="5"/><circle cx="540" cy="480" r="5"/>
+      </svg>
+    <div class="final-corpo">
+      <svg class="final-chip revela" viewBox="0 0 100 100" aria-hidden="true">
+        <path class="tr" d="M50 22V6M22 50H6M78 50h16M50 78v16"/>
+        <path class="pulso" d="M50 22V6"/><path class="pulso" style="animation-delay:-.5s" d="M78 50h16"/><path class="pulso" style="animation-delay:-1s" d="M50 78v16"/><path class="pulso" style="animation-delay:-1.5s" d="M22 50H6"/>
+        <rect x="22" y="22" width="56" height="56" rx="13" fill="#112A40"/>
+        <path class="fl" fill-rule="evenodd" d="M45 31h10l13 37h-9.6l-2.7-8H44.3l-2.7 8H32Zm1.9 21h6.2L50 42.3Z"/>
+      </svg>
+      <h2 id="t-final" class="revela">Vamos olhar a sua empresa juntos?</h2>
+      <a class="btn btn-principal magnetico revela" data-whatsapp href="https://wa.me/5541999317820">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3Z"/></svg>
+        Marcar minha consulta no WhatsApp
+      </a>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="rodape">
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Prompt.IA, voltar ao início">
+      <svg aria-hidden="true"><use href="#logo-chip"/></svg>
+      <span>Prompt.IA</span>
+    </a>
+    <div class="dados">
+      <span>promptia.ia.br</span>
+      <span>WhatsApp <a id="whats-rodape" data-whatsapp href="https://wa.me/5541999317820">(41) 99931-7820</a></span>
+    </div>
+    <span class="direitos">© 2026 Prompt.IA</span>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================
+   CONFIGURAÇÃO · troque aqui quando tiver os dados
+   ========================================================== */
+const CONFIG = {
+  whatsapp: "5541999317820",                 // só dígitos, com 55 + DDD
+  exibicao: "(41) 99931-7820",               // como aparece no rodapé
+  mensagem: "Olá! Quero marcar uma consulta com a Prompt.IA para a minha empresa."
+};
+
+(() => {
+  "use strict";
+  document.documentElement.classList.add("js");
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Botões do WhatsApp ---------- */
+  if (CONFIG.whatsapp) {
+    const url = "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(CONFIG.mensagem);
+    document.querySelectorAll("[data-whatsapp]").forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
+    document.getElementById("whats-rodape").textContent = CONFIG.exibicao;
+  }
+
+  /* ---------- Revelar ao rolar + ligar animações só na tela ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("dentro"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px", threshold: .12 });
+  document.querySelectorAll(".revela").forEach(el => io.observe(el));
+
+  const vivoIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("vivo", e.isIntersecting)), { threshold: 0 });
+  document.querySelectorAll("section").forEach(s => vivoIO.observe(s));
+
+  /* ---------- Título: palavra por palavra ---------- */
+  if (!reduz) {
+    const h1 = document.getElementById("titulo"); let n = 0;
+    [...h1.childNodes].forEach(no => {
+      if (no.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        no.textContent.split(/(\s+)/).forEach(pd => {
+          if (!pd) return;
+          if (/^\s+$/.test(pd)) { frag.appendChild(document.createTextNode(pd)); return; }
+          const sp = document.createElement("span"); sp.className = "palavra"; sp.style.setProperty("--i", n++); sp.textContent = pd; frag.appendChild(sp);
+        });
+        no.replaceWith(frag);
+      } else { no.classList.add("palavra"); no.style.setProperty("--i", n++); n++; }
+    });
+  }
+
+  /* ---------- Cabeçalho flutuante e barra de progresso ---------- */
+  const barra = document.getElementById("barra"), prog = document.getElementById("progresso");
+  let pedidoTopo = 0;
+  function topoRolagem() {
+    pedidoTopo = 0;
+    barra.classList.toggle("rolou", scrollY > 24);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.setProperty("--rolagem", max > 0 ? (scrollY / max).toFixed(4) : 0);
+  }
+  addEventListener("scroll", () => { if (!pedidoTopo) pedidoTopo = requestAnimationFrame(topoRolagem); }, { passive: true });
+  topoRolagem();
+
+  /* ---------- Cartões que inclinam em 3D (só mouse) ---------- */
+  if (!reduz && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    document.querySelectorAll(".inclina").forEach(c => {
+      c.addEventListener("pointermove", ev => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty("--tx", (((ev.clientX - r.left) / r.width - .5) * 8).toFixed(2) + "deg");
+        c.style.setProperty("--ty", (((ev.clientY - r.top) / r.height - .5) * -8).toFixed(2) + "deg");
+      });
+      c.addEventListener("pointerleave", () => { c.style.setProperty("--tx", "0deg"); c.style.setProperty("--ty", "0deg"); });
+    });
+  }
+
+  /* ---------- Luz que segue o ponteiro nos cartões ---------- */
+  document.querySelectorAll(".cartao").forEach(c => {
+    c.addEventListener("pointermove", ev => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty("--px", (ev.clientX - r.left) + "px");
+      c.style.setProperty("--py", (ev.clientY - r.top) + "px");
+    });
+  });
+
+  /* ---------- Botões magnéticos (só mouse) ---------- */
+  if (!reduz && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    document.querySelectorAll(".magnetico").forEach(b => {
+      b.addEventListener("pointermove", ev => {
+        const r = b.getBoundingClientRect();
+        b.style.setProperty("--mx", ((ev.clientX - r.left - r.width / 2) * .14) + "px");
+        b.style.setProperty("--my", ((ev.clientY - r.top - r.height / 2) * .22) + "px");
+      });
+      b.addEventListener("pointerleave", () => { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
+    });
+  }
+
+  /* ---------- Como funciona: circuito acende com a rolagem ---------- */
+  const passos = document.getElementById("passos");
+  const itens = [...passos.querySelectorAll(".passo")];
+  let pedidoTrilha = 0;
+  function trilha() {
+    pedidoTrilha = 0;
+    const r = passos.getBoundingClientRect();
+    const deitado = innerWidth >= 900;
+    const alvo = innerHeight * (deitado ? .78 : .62);
+    const p = Math.min(1, Math.max(0, (alvo - r.top) / (r.height + (deitado ? innerHeight * .3 : 0))));
+    passos.style.setProperty("--p", p.toFixed(3));
+    itens.forEach((li, i) => {
+      if (deitado) li.classList.toggle("aceso", p >= i / itens.length + .02);
+      else { const ri = li.getBoundingClientRect(); li.classList.toggle("aceso", ri.top + 28 < alvo); }
+    });
+  }
+  addEventListener("scroll", () => { if (!pedidoTrilha) pedidoTrilha = requestAnimationFrame(trilha); }, { passive: true });
+  addEventListener("resize", trilha);
+  trilha();
+
+  /* ==========================================================
+     TOPO: chip 3D + rede neural de circuito
+     ========================================================== */
+  const palco = document.getElementById("palco");
+  const chip = document.getElementById("chip");
+  const hero = document.getElementById("topo");
+  const cv = document.getElementById("rede");
+  const ctx = cv.getContext("2d");
+
+  let W = 0, H = 0, dpr = 1, nos = [], arestas = [], pulsos = [];
+  const mouse = { x: -9999, y: -9999, ativo: false, t: 0 };
+  let heroNaTela = true, rodando = false, ultimoQuadro = 0;
+  const chipCentro = { x: 0, y: 0 };
+
+  function montarRede() {
+    const r = hero.getBoundingClientRect();
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const pr = palco.getBoundingClientRect();
+    chipCentro.x = pr.left - r.left + pr.width / 2;
+    chipCentro.y = pr.top - r.top + pr.height / 2;
+
+    // grade levemente torta: nós ligados só nas 8 direções do logo (reto e 45°)
+    const passo = W < 560 ? 58 : 74;
+    const cols = Math.ceil(W / passo) + 1, lins = Math.ceil(H / passo) + 1;
+    const offX = (W - (cols - 1) * passo) / 2, offY = (H - (lins - 1) * passo) / 2;
+    nos = []; arestas = []; pulsos = [];
+    const grade = [];
+    let semente = 7;
+    const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
+    for (let j = 0; j < lins; j++) {
+      grade[j] = [];
+      for (let i = 0; i < cols; i++) {
+        const x = offX + i * passo, y = offY + j * passo;
+        const dc = Math.hypot(x - chipCentro.x, y - chipCentro.y);
+        const raioChip = pr.width * .42;
+        // nenhum nó em cima do chip; e menos nós no meio do texto
+        if (dc < raioChip || rnd() < .28) { grade[j][i] = -1; continue; }
+        grade[j][i] = nos.length;
+        nos.push({ x, y, hx: x, hy: y, fase: rnd() * 6.28, luz: 0, viz: [] });
+      }
+    }
+    const dirs = [[1,0],[0,1],[1,1],[1,-1]];
+    for (let j = 0; j < lins; j++) for (let i = 0; i < cols; i++) {
+      const a = grade[j][i]; if (a < 0) continue;
+      for (const [dx, dy] of dirs) {
+        const jj = j + dy, ii = i + dx;
+        if (jj < 0 || jj >= lins || ii >= cols || ii < 0) continue;
+        const b = grade[jj][ii]; if (b < 0) continue;
+        const prob = (dx && dy) ? .22 : .42;
+        if (rnd() < prob) {
+          const id = arestas.length;
+          arestas.push({ a, b });
+          nos[a].viz.push(id); nos[b].viz.push(id);
+        }
+      }
+    }
+    if (reduz) desenhar(0);
+  }
+
+  function novoPulso(deNo, saltos) {
+    const n = nos[deNo]; if (!n || !n.viz.length) return;
+    const e = arestas[n.viz[(Math.random() * n.viz.length) | 0]];
+    const para = e.a === deNo ? e.b : e.a;
+    pulsos.push({ de: deNo, para, t: 0, v: .018 + Math.random() * .02, saltos });
+  }
+
+  function noMaisPerto(x, y) {
+    let m = -1, md = 1e9;
+    for (let i = 0; i < nos.length; i++) {
+      const d = (nos[i].x - x) ** 2 + (nos[i].y - y) ** 2;
+      if (d < md) { md = d; m = i; }
+    }
+    return m;
+  }
+
+  // explosão de pulsos saindo do chip (no clique/toque)
+  function rajada() {
+    const perto = nos.map((n, i) => [i, Math.hypot(n.x - chipCentro.x, n.y - chipCentro.y)]).sort((a, b) => a[1] - b[1]).slice(0, 10);
+    perto.forEach(([i]) => { nos[i].luz = 1; novoPulso(i, 6); });
+    palco.classList.remove("ativo"); void palco.offsetWidth; palco.classList.add("ativo");
+    clearTimeout(rajada.t); rajada.t = setTimeout(() => palco.classList.remove("ativo"), 900);
+  }
+
+  function desenhar(tempo) {
+    ctx.clearRect(0, 0, W, H);
+    const R = W < 560 ? 120 : 170;
+    // nós: respiram, fogem um pouco do cursor
+    for (const n of nos) {
+      let tx = n.hx + Math.sin(tempo * .0006 + n.fase) * 2.2;
+      let ty = n.hy + Math.cos(tempo * .0005 + n.fase) * 2.2;
+      if (mouse.ativo) {
+        const dx = n.hx - mouse.x, dy = n.hy - mouse.y, d = Math.hypot(dx, dy);
+        if (d < R) { const f = (1 - d / R) * 14; tx += dx / (d || 1) * f; ty += dy / (d || 1) * f; n.luz = Math.max(n.luz, 1 - d / R); }
+      }
+      n.x += (tx - n.x) * .12; n.y += (ty - n.y) * .12;
+      n.luz *= .955;
+    }
+    // trilhas
+    ctx.lineWidth = 1.3;
+    for (const e of arestas) {
+      const A = nos[e.a], B = nos[e.b];
+      const l = Math.max(A.luz, B.luz);
+      ctx.strokeStyle = l > .05 ? `rgba(17,42,64,${.16 + l * .45})` : "rgba(17,42,64,.16)";
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+    }
+    // sinapses: o cursor se liga aos nós próximos
+    if (mouse.ativo) {
+      for (const n of nos) {
+        const d = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+        if (d < R) {
+          ctx.strokeStyle = `rgba(247,132,9,${(1 - d / R) * .55})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(n.x, n.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = "rgba(247,132,9,.9)";
+      ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 3.5, 0, 6.283); ctx.fill();
+    }
+    // nós (bolinhas de ponta de pino, como no logo)
+    for (const n of nos) {
+      const r = 3 + n.luz * 2.4;
+      ctx.fillStyle = n.luz > .1 ? `rgb(${17 + (247 - 17) * n.luz | 0},${42 + (132 - 42) * n.luz | 0},${64 + (9 - 64) * n.luz | 0})` : "rgba(17,42,64,.42)";
+      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 6.283); ctx.fill();
+    }
+    // pulsos de luz laranja correndo nas trilhas
+    for (let i = pulsos.length - 1; i >= 0; i--) {
+      const p = pulsos[i]; p.t += p.v;
+      const A = nos[p.de], B = nos[p.para];
+      const x = A.x + (B.x - A.x) * p.t, y = A.y + (B.y - A.y) * p.t;
+      const tx = A.x + (B.x - A.x) * Math.max(0, p.t - .35), ty = A.y + (B.y - A.y) * Math.max(0, p.t - .35);
+      const g = ctx.createLinearGradient(tx, ty, x, y);
+      g.addColorStop(0, "rgba(247,132,9,0)"); g.addColorStop(1, "rgba(247,132,9,.95)");
+      ctx.strokeStyle = g; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
+      ctx.fillStyle = "#F78409";
+      ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.283); ctx.fill();
+      if (p.t >= 1) {
+        B.luz = Math.max(B.luz, .8);
+        pulsos.splice(i, 1);
+        if (p.saltos > 0) novoPulso(p.para, p.saltos - 1);
+      }
+    }
+    // pulsos espontâneos, mais perto do cursor
+    if (pulsos.length < (W < 560 ? 9 : 16) && Math.random() < .06 && nos.length) {
+      const i = mouse.ativo && Math.random() < .6 ? noMaisPerto(mouse.x, mouse.y) : (Math.random() * nos.length) | 0;
+      novoPulso(i, 3 + (Math.random() * 4 | 0));
+    }
+  }
+
+  /* chip: inclina para o ponteiro, com mola */
+  const tilt = { rx: 0, ry: 0, alvoX: 0, alvoY: 0 };
+  function alvoPorPonto(cx, cy) {
+    const r = palco.getBoundingClientRect();
+    const nx = (cx - (r.left + r.width / 2)) / Math.max(innerWidth * .5, 1);
+    const ny = (cy - (r.top + r.height / 2)) / Math.max(innerHeight * .5, 1);
+    tilt.alvoY = Math.max(-1, Math.min(1, nx)) * 28;
+    tilt.alvoX = Math.max(-1, Math.min(1, ny)) * -24;
+  }
+  function moverChip(tempo) {
+    if (!mouse.ativo || tempo - mouse.t > 2600) {
+      // sem ponteiro: balanço lento, para o chip nunca ficar parado
+      tilt.alvoY = Math.sin(tempo * .0007) * 16;
+      tilt.alvoX = Math.cos(tempo * .0005) * 9 - 4;
+    }
+    tilt.rx += (tilt.alvoX - tilt.rx) * .08;
+    tilt.ry += (tilt.alvoY - tilt.ry) * .08;
+    palco.style.setProperty("--rx", tilt.rx.toFixed(2) + "deg");
+    palco.style.setProperty("--ry", tilt.ry.toFixed(2) + "deg");
+    // brilho da face anda ao contrário da inclinação
+    palco.style.setProperty("--lx", (50 - tilt.ry * 1.6).toFixed(1) + "%");
+    palco.style.setProperty("--ly", (30 + tilt.rx * 1.4).toFixed(1) + "%");
+  }
+
+  function quadro(tempo) {
+    if (!heroNaTela || document.hidden) { rodando = false; return; }
+    if (tempo - ultimoQuadro > 14) { desenhar(tempo); moverChip(tempo); ultimoQuadro = tempo; }
+    requestAnimationFrame(quadro);
+  }
+  function ligar() { if (!rodando && !reduz) { rodando = true; requestAnimationFrame(quadro); } }
+
+  function aoPonteiro(ev) {
+    const r = hero.getBoundingClientRect();
+    mouse.x = ev.clientX - r.left; mouse.y = ev.clientY - r.top;
+    mouse.ativo = mouse.y >= 0 && mouse.y <= r.height;
+    mouse.t = performance.now();
+    alvoPorPonto(ev.clientX, ev.clientY);
+  }
+
+  function iniciarTopo() {
+    montarRede();
+    if (reduz) return;
+    addEventListener("pointermove", aoPonteiro, { passive: true });
+    hero.addEventListener("pointerdown", aoPonteiro, { passive: true });
+    hero.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") mouse.ativo = false; });
+    // celular: inclinar o aparelho também move o chip (onde o navegador libera sem pedir permissão)
+    addEventListener("deviceorientation", ev => {
+      if (ev.beta == null || mouse.ativo) return;
+      tilt.alvoX = Math.max(-1, Math.min(1, (ev.beta - 45) / 35)) * -18;
+      tilt.alvoY = Math.max(-1, Math.min(1, ev.gamma / 30)) * 22;
+      mouse.t = performance.now();
+    }, { passive: true });
+    new IntersectionObserver(es => { heroNaTela = es[0].isIntersecting; if (heroNaTela) ligar(); }).observe(hero);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) ligar(); });
+    ligar();
+  }
+
+  palco.addEventListener("click", rajada);
+  palco.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); rajada(); } });
+
+  let tRedim = 0;
+  addEventListener("resize", () => { clearTimeout(tRedim); tRedim = setTimeout(montarRede, 160); });
+
+  // o motor do topo entra depois do primeiro desenho da página
+  if (document.readyState === "complete") requestAnimationFrame(iniciarTopo);
+  else addEventListener("load", () => requestAnimationFrame(iniciarTopo));
+})();
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+/* ==========================================================
+   TOPO 3D: o chip do logo em WebGL (three.js).
+   Se a biblioteca não carregar ou o aparelho não tiver WebGL,
+   o chip em CSS continua no lugar (nada quebra).
+   ========================================================== */
+const palco = document.getElementById("palco");
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function temWebGL() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
+
+if (palco && temWebGL()) {
+  Promise.all([
+    import("three"),
+    import("three/addons/geometries/RoundedBoxGeometry.js"),
+    import("three/addons/environments/RoomEnvironment.js")
+  ]).then(([THREE, { RoundedBoxGeometry }, { RoomEnvironment }]) => iniciar(THREE, RoundedBoxGeometry, RoomEnvironment))
+    .catch(() => { /* fica o chip em CSS */ });
+}
+
+function iniciar(THREE, RoundedBoxGeometry, RoomEnvironment) {
+  const MARINHO = 0x112A40, LARANJA = 0xF78409;
+  const cv = document.createElement("canvas");
+  cv.className = "chip-3d"; cv.setAttribute("aria-hidden", "true");
+  palco.appendChild(cv);
+
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = .95;
+
+  const cena = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  cena.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+  cena.environmentIntensity = .3;
+
+  const cam = new THREE.PerspectiveCamera(32, 1, .1, 50);
+  cam.position.set(0, 0, 4.95);
+
+  // luzes: chave branca, contra-luz laranja, preenchimento frio
+  cena.add(new THREE.AmbientLight(0xffffff, .35));
+  const chave = new THREE.DirectionalLight(0xffffff, 1.25); chave.position.set(-2, 3, 4); cena.add(chave);
+  const quente = new THREE.PointLight(LARANJA, 1.6, 6, 2); quente.position.set(0, -.2, 1.4); cena.add(quente);
+  const contra = new THREE.DirectionalLight(0x9cc8ff, .6); contra.position.set(3, -2, -3); cena.add(contra);
+
+  const grupo = new THREE.Group(); cena.add(grupo);
+
+  // ---------- corpo do chip ----------
+  const corpo = new THREE.Mesh(
+    new RoundedBoxGeometry(1, 1, .2, 8, .13),
+    new THREE.MeshPhysicalMaterial({ color: 0x15345A, roughness: .42, metalness: .08, clearcoat: .7, clearcoatRoughness: .25 })
+  );
+  grupo.add(corpo);
+
+  // face: grade fina + moldura interna (textura desenhada em canvas)
+  const tc = document.createElement("canvas"); tc.width = tc.height = 512;
+  const g = tc.getContext("2d");
+  g.strokeStyle = "rgba(244,243,234,.07)"; g.lineWidth = 2;
+  for (let i = 0; i <= 512; i += 24) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 512); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(512, i); g.stroke(); }
+  g.strokeStyle = "rgba(244,243,234,.18)"; g.lineWidth = 5;
+  const m = 46, r = 70; g.beginPath(); g.roundRect(m, m, 512 - 2 * m, 512 - 2 * m, r); g.stroke();
+  const rad = g.createRadialGradient(256, 290, 20, 256, 290, 260); rad.addColorStop(0, "rgba(247,132,9,.28)"); rad.addColorStop(1, "rgba(247,132,9,0)");
+  g.fillStyle = rad; g.fillRect(0, 0, 512, 512);
+  const tex = new THREE.CanvasTexture(tc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(.92, .92), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+  face.position.z = .101; grupo.add(face);
+
+  // ---------- o "A" laranja, em relevo ----------
+  const S = .68, P = (x, y) => new THREE.Vector2((x - 50) / 100 * S, -(y - 50) / 100 * S);
+  const forma = new THREE.Shape([P(40.5, 14), P(59.5, 14), P(86, 86), P(67.5, 86), P(62.5, 71), P(37.5, 71), P(32.5, 86), P(14, 86)]);
+  forma.holes.push(new THREE.Path([P(42, 56), P(50, 31.5), P(58, 56)]));
+  const aGeo = new THREE.ExtrudeGeometry(forma, { depth: .07, bevelEnabled: true, bevelThickness: .012, bevelSize: .01, bevelSegments: 3, curveSegments: 4 });
+  const aMat = new THREE.MeshStandardMaterial({ color: LARANJA, emissive: 0xC85F00, emissiveIntensity: .22, roughness: .38, metalness: .05 });
+  const letra = new THREE.Mesh(aGeo, aMat); letra.position.z = .1; grupo.add(letra);
+
+  // brilho atrás do A (sprite com gradiente)
+  const gc = document.createElement("canvas"); gc.width = gc.height = 128;
+  const gg = gc.getContext("2d"), gr = gg.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, "rgba(247,132,9,.85)"); gr.addColorStop(.4, "rgba(247,132,9,.25)"); gr.addColorStop(1, "rgba(247,132,9,0)");
+  gg.fillStyle = gr; gg.fillRect(0, 0, 128, 128);
+  const brilho = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false, opacity: .5 }));
+  brilho.scale.set(.95, .95, 1); brilho.position.z = .102; brilho.renderOrder = 1; grupo.add(brilho);
+
+  // ---------- os 8 pinos de circuito, como no logo ----------
+  const u = v => v / 50; // coordenadas do símbolo do logo (chip de 25 a 75)
+  const L = (x, y) => new THREE.Vector3(u(x - 50), -u(y - 50), 0);
+  const trilhas = [
+    [L(50, 25), L(50, 9)], [L(36, 25), L(36, 19), L(23, 11)], [L(64, 25), L(64, 19), L(77, 11)],
+    [L(50, 75), L(50, 91)], [L(36, 75), L(36, 81), L(23, 89)], [L(64, 75), L(64, 81), L(77, 89)],
+    [L(25, 50), L(9, 50)], [L(75, 50), L(91, 50)]
+  ];
+  const pinoMat = new THREE.MeshPhysicalMaterial({ color: MARINHO, roughness: .45, metalness: .1, clearcoat: .4 });
+  const pontaMats = [];
+  const percursos = [];
+  for (const t of trilhas) {
+    const curva = new THREE.CurvePath();
+    for (let i = 0; i < t.length - 1; i++) curva.add(new THREE.LineCurve3(t[i], t[i + 1]));
+    grupo.add(new THREE.Mesh(new THREE.TubeGeometry(curva, 24, .022, 10, false), pinoMat));
+    const pm = new THREE.MeshPhysicalMaterial({ color: MARINHO, roughness: .4, metalness: .1, clearcoat: .6, emissive: LARANJA, emissiveIntensity: 0 });
+    pontaMats.push(pm);
+    const ponta = new THREE.Mesh(new THREE.SphereGeometry(.058, 24, 16), pm);
+    ponta.position.copy(t[t.length - 1]); grupo.add(ponta);
+    percursos.push(curva);
+  }
+  // pulsos de luz que correm pelos pinos
+  const pulsoGeo = new THREE.SphereGeometry(.03, 12, 8);
+  const pulsos = percursos.map((c, i) => {
+    const p = new THREE.Mesh(pulsoGeo, new THREE.MeshBasicMaterial({ color: 0xFFB466 }));
+    p.userData = { c, t: Math.random(), v: .0045 + Math.random() * .004, i };
+    grupo.add(p); return p;
+  });
+
+  // sombra macia no chão
+  const sc = document.createElement("canvas"); sc.width = sc.height = 128;
+  const sg = sc.getContext("2d"), sr = sg.createRadialGradient(64, 64, 0, 64, 64, 64);
+  sr.addColorStop(0, "rgba(17,42,64,.45)"); sr.addColorStop(1, "rgba(17,42,64,0)");
+  sg.fillStyle = sr; sg.fillRect(0, 0, 128, 128);
+  const sombra = new THREE.Mesh(new THREE.PlaneGeometry(1.7, .5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  sombra.position.set(0, -1.12, -.2); cena.add(sombra);
+
+  // poeira de dados: partículas em volta do chip
+  const N = 140, pos = new Float32Array(N * 3), cor = new Float32Array(N * 3);
+  const cA = new THREE.Color(LARANJA), cB = new THREE.Color(MARINHO);
+  for (let i = 0; i < N; i++) {
+    const rr = .95 + Math.random() * .3, th = Math.random() * 6.283, ph = Math.acos(2 * Math.random() - 1);
+    pos[i * 3] = rr * Math.sin(ph) * Math.cos(th); pos[i * 3 + 1] = rr * Math.cos(ph) * .8; pos[i * 3 + 2] = rr * Math.sin(ph) * Math.sin(th) * .6;
+    const c = Math.random() < .35 ? cA : cB; cor[i * 3] = c.r; cor[i * 3 + 1] = c.g; cor[i * 3 + 2] = c.b;
+  }
+  const pg = new THREE.BufferGeometry();
+  pg.setAttribute("position", new THREE.BufferAttribute(pos, 3)); pg.setAttribute("color", new THREE.BufferAttribute(cor, 3));
+  const dc = document.createElement("canvas"); dc.width = dc.height = 32;
+  const dg = dc.getContext("2d"); dg.fillStyle = "#fff"; dg.beginPath(); dg.arc(16, 16, 14, 0, 6.283); dg.fill();
+  const poeira = new THREE.Points(pg, new THREE.PointsMaterial({ size: .035, vertexColors: true, transparent: true, opacity: .75, map: new THREE.CanvasTexture(dc), alphaTest: .3, depthWrite: false }));
+  cena.add(poeira);
+
+  // ---------- tamanho ----------
+  function medir() {
+    const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  }
+  medir(); addEventListener("resize", medir);
+
+  // ---------- interação ----------
+  const alvo = { x: 0, y: 0 }, atual = { x: 0, y: 0 }, vel = { x: 0, y: 0 };
+  let ultimoPonteiro = -1e9, giro = 0, giroAlvo = 0, energia = 0;
+  addEventListener("pointermove", ev => {
+    const r = palco.getBoundingClientRect();
+    alvo.y = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / (innerWidth * .5))) * .55;
+    alvo.x = Math.max(-1, Math.min(1, (ev.clientY - (r.top + r.height / 2)) / (innerHeight * .5))) * .42;
+    ultimoPonteiro = performance.now();
+  }, { passive: true });
+  addEventListener("deviceorientation", ev => {
+    if (ev.beta == null || performance.now() - ultimoPonteiro < 3000) return;
+    alvo.x = Math.max(-1, Math.min(1, (ev.beta - 45) / 35)) * .35;
+    alvo.y = Math.max(-1, Math.min(1, ev.gamma / 30)) * .45;
+  }, { passive: true });
+  palco.addEventListener("click", () => { giroAlvo += Math.PI * 2; energia = 1; });
+  palco.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { giroAlvo += Math.PI * 2; energia = 1; } });
+
+  // ---------- quadro ----------
+  let rodando = false, naTela = true;
+  const relogio = new THREE.Clock();
+  function quadro() {
+    if (!naTela || document.hidden) { rodando = false; return; }
+    const t = relogio.getElapsedTime();
+    if (performance.now() - ultimoPonteiro > 2600) { alvo.y = Math.sin(t * .7) * .32; alvo.x = Math.cos(t * .5) * .16 - .05; }
+    // mola
+    for (const k of ["x", "y"]) { vel[k] += (alvo[k] - atual[k]) * .06; vel[k] *= .82; atual[k] += vel[k]; }
+    giro += (giroAlvo - giro) * .06;
+    grupo.rotation.set(atual.x, atual.y + giro, atual.y * -.08);
+    grupo.position.y = Math.sin(t * 1.1) * .05;
+    sombra.scale.setScalar(1 - grupo.position.y * .6);
+    energia *= .96;
+    aMat.emissiveIntensity = .22 + Math.sin(t * 2) * .05 + energia * 1.1;
+    brilho.material.opacity = .5 + energia * .4;
+    quente.intensity = 1.6 + energia * 8;
+    pontaMats.forEach((pm, i) => pm.emissiveIntensity = Math.max(0, Math.sin(t * 2.2 + i) * .5) * .35 + energia * 1.2);
+    for (const p of pulsos) {
+      const d = p.userData; d.t += d.v * (1 + energia * 4); if (d.t > 1) d.t = 0;
+      p.position.copy(d.c.getPointAt(d.t)); p.position.z = .03;
+      p.scale.setScalar(Math.sin(d.t * Math.PI) * 1.2 + .2);
+    }
+    poeira.rotation.y = t * .06 + atual.y * .6; poeira.rotation.x = atual.x * .4;
+    renderer.render(cena, cam);
+    requestAnimationFrame(quadro);
+  }
+  function ligar() { if (!rodando) { rodando = true; relogio.getDelta(); requestAnimationFrame(quadro); } }
+
+  palco.classList.add("gl");
+  if (reduz) { grupo.rotation.set(-.08, .35, 0); renderer.render(cena, cam); return; }
+  new IntersectionObserver(es => { naTela = es[0].isIntersecting; if (naTela) ligar(); }).observe(palco);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) ligar(); });
+  ligar();
+}
+</script>
+</body>
+</html>
